@@ -91,9 +91,9 @@ const de = {
       },
       {
         quote:
-          '„Die Zusammenarbeit war zuverlässig und gut abgestimmt. Aufgaben wurden sauber umgesetzt und Rückfragen früh geklärt.“',
-        name: 'Beispielperson A',
-        project: 'Join',
+          '„Die Kommunikation war durchgehend gut. Auf meine Wünsche wurde eingegangen, und sie wurden umgesetzt und angepasst. Das Design wurde nach meinen Vorgaben gestaltet und bei Bedarf überarbeitet. Das Projekt befindet sich noch in der Entwicklung.“',
+        name: 'Martin Burmann',
+        project: 'Brunnen Bau Suit',
       },
 
       {
@@ -352,9 +352,9 @@ const en: Dictionary = {
       },
       {
         quote:
-          '“The collaboration was reliable and well coordinated. Tasks were implemented cleanly and questions were clarified early.”',
-        name: 'Example person A',
-        project: 'Join',
+          '“Communication was consistently good. My requests were taken into account, implemented, and adapted as needed. The design was created according to my specifications and revised as needed. The project is still in development.”',
+        name: 'Martin Burmann',
+        project: 'Brunnen Bau Suit',
       },
 
       {

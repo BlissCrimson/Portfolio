@@ -6,21 +6,20 @@
   <div class="references">
     <ul #list class="references__list" [attr.aria-roledescription]="t.references.carousel" (scroll)="onScroll()">
       @for (slot of slots; track slot) {
-        <li class="references__item">
-          <blockquote>{{ t.references.items[slot].quote }}</blockquote>
-          <p class="references__author">
-            <span class="references__name">{{ t.references.items[slot].name }}</span>
-            <span>{{ t.references.items[slot].project }}</span>
-            <span>{{ t.references.exampleLabel }}</span>
-          </p>
-        </li>
+      <li class="references__item">
+        <blockquote>{{ t.references.items[slot].quote }}</blockquote>
+        <p class="references__author">
+          <span class="references__name">{{ t.references.items[slot].name }}</span>
+          <span>{{ t.references.items[slot].project }}</span>
+        </p>
+      </li>
       }
     </ul>
 
     <div class="references__dots">
       @for (slot of slots; track slot) {
-        <button type="button" [attr.aria-label]="t.references.goTo + ' ' + (slot + 1)"
-          [attr.aria-current]="selected() === slot ? 'true' : null" (click)="show(slot)"></button>
+      <button type="button" [attr.aria-label]="t.references.goTo + ' ' + (slot + 1)"
+        [attr.aria-current]="selected() === slot ? 'true' : null" (click)="show(slot)"></button>
       }
     </div>
   </div>
