@@ -11,18 +11,23 @@
   gap: 1.5rem;
 }
 
-// Same box for finished projects and the ongoing one, with or without images
-.card,
-.ongoing {
+// Same box for finished and ongoing projects, with or without images
+.card {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   padding: 1.25rem;
   border-radius: 1.5rem;
   background: var(--color-card);
-}
 
-.card {
+  &__badge {
+    align-self: flex-start;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 1rem;
+    font-size: 0.75rem;
+  }
+
   &__head {
     display: flex;
     align-items: center;

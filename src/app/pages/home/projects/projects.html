@@ -8,6 +8,37 @@
 
       <div class="work__grid">
         @for (project of panel.projects; track project.id) {
+          @if (project.ongoing) {
+          <article class="card">
+            <header class="card__head">
+              <span class="card__number outline-text" aria-hidden="true">{{ project.id }}</span>
+              <h3 class="card__title">{{ project.title }}</h3>
+            </header>
+            <p class="card__badge">{{ t.work.ongoing }}</p>
+
+            <h4 class="card__label">{{ t.work.about }}</h4>
+            <p class="card__text">{{ t.work.descriptions[project.description] }}</p>
+            <h4 class="card__label">{{ t.work.tech }}</h4>
+            <p class="card__text">{{ project.tech }}</p>
+
+            <div class="card__actions">
+              @if (project.repoUrl) {
+                <a class="btn-pill btn-pill--ghost" [href]="project.repoUrl" target="_blank"
+                  rel="noopener noreferrer">GitHub</a>
+              }
+              @if (project.storeUrl) {
+                <a class="btn-pill btn-pill--ghost" [href]="project.storeUrl" target="_blank"
+                  rel="noopener noreferrer">Play Store</a>
+              }
+              @if (project.demoUrl) {
+                <a class="btn-pill btn-pill--ghost" [href]="project.demoUrl" target="_blank"
+                  rel="noopener noreferrer">{{ t.work.live }}</a>
+              }
+              <a class="btn-pill" routerLink="/" fragment="contact"
+                (click)="scrollToSection('contact')">{{ t.work.cta }}</a>
+            </div>
+          </article>
+          } @else {
           <article class="card" [class.is-expanded]="expanded().has(project.id)">
             <header class="card__head">
               <span class="card__number outline-text" aria-hidden="true">{{ project.id }}</span>
@@ -49,23 +80,7 @@
               <span aria-hidden="true">{{ expanded().has(project.id) ? '▲' : '▼' }}</span>
             </button>
           </article>
-        }
-
-        @if (panel.ongoing) {
-          <article class="ongoing">
-            <header class="card__head">
-              <span class="card__number outline-text" aria-hidden="true">5</span>
-              <h3 class="card__title">{{ t.work.ongoing }}</h3>
-            </header>
-            <h4 class="card__label">{{ t.work.about }}</h4>
-            <p class="card__text">{{ t.work.ongoingText }}</p>
-            <h4 class="card__label">{{ t.work.tech }}</h4>
-            <p class="card__text">{{ ongoingTech }}</p>
-            <div class="card__actions">
-              <a class="btn-pill" routerLink="/" fragment="contact"
-                (click)="scrollToSection('contact')">{{ t.work.cta }}</a>
-            </div>
-          </article>
+          }
         }
       </div>
     </div>

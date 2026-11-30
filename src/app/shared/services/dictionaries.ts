@@ -64,10 +64,10 @@ const de = {
     showLess: 'Weniger anzeigen',
     screenshot: 'Screenshot von',
     ongoing: 'Aktuelles Projekt',
-    ongoingText:
-      'Derzeit arbeite ich an der Brunnen Bau Suite, einer Webanwendung und App für das professionelle Handwerk. Ich setze dabei die Wünsche echter Kunden um.',
     cta: 'Lass uns reden',
     descriptions: {
+      brunnen:
+        'Derzeit arbeite ich an der Brunnen Bau Suite, einer Webanwendung und App für das professionelle Handwerk. Ich setze dabei die Wünsche echter Kunden um.',
       join: 'Kanban-Board zur Aufgabenverwaltung mit Drag & Drop, Kontaktverwaltung und Login/Gastzugang. Die Daten werden über Firebase gespeichert.',
       pollo:
         "2D-Jump-'n'-Run im Browser mit Canvas-Rendering, Gegner-KI, Endgegner-Kampf und objektorientierter Spiellogik.",
@@ -325,10 +325,10 @@ const en: Dictionary = {
     showLess: 'Show me less',
     screenshot: 'Screenshot of',
     ongoing: 'Ongoing project',
-    ongoingText:
-      'I am currently working on the Brunnen Bau Suite, a web application and app for the professional trades sector. I am building it around the needs of real customers.',
     cta: "Let's talk",
     descriptions: {
+      brunnen:
+        'I am currently working on the Brunnen Bau Suite, a web application and app for the professional trades sector. I am building it around the needs of real customers.',
       join: 'Kanban board for task management with drag & drop, contact management and login or guest access. Data is stored with Firebase.',
       pollo:
         '2D jump-and-run browser game with canvas rendering, enemy AI, a boss fight and object-oriented game logic.',
