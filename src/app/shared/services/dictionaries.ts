@@ -120,8 +120,8 @@ const de = {
     failure:
       'Das Senden hat nicht geklappt. Bitte versuche es später erneut oder schreib mir direkt per E-Mail.',
     errors: {
-      name: 'Bitte gib deinen Namen an.',
-      email: 'Bitte gib eine gültige E-Mail-Adresse an.',
+      name: 'Bitte Namen angeben.',
+      email: 'E-Mail ist ungültig.',
       message: 'Bitte gib eine Nachricht ein.',
       privacy: 'Bitte stimme der Datenverarbeitung zu.',
     },
@@ -379,8 +379,8 @@ const en: Dictionary = {
     success: 'Thank you! Your message has been sent.',
     failure: 'Sending failed. Please try again later or email me directly.',
     errors: {
-      name: 'Please enter your name.',
-      email: 'Please enter a valid email address.',
+      name: 'Please enter a name.',
+      email: 'Enter a valid email.',
       message: 'Please enter a message.',
       privacy: 'Please agree to the data processing.',
     },

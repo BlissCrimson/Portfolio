@@ -1,6 +1,6 @@
 @let t = translation.texts();
 
-<nav class="nav" [attr.aria-label]="t.nav.label">
+<nav class="nav" [attr.aria-label]="t.nav.label" [attr.data-section]="active()">
   <ul class="nav__list">
     @for (link of links; track link.id) {
       <li>

@@ -1,5 +1,9 @@
 :root {
   --font-main: 'quantico', sans-serif;
+  // Smallest size for readable text
+  --font-size-text: 1rem;
+  // Only for hints such as form errors, and for small print
+  --font-size-hint: 0.875rem;
 }
 
 body {

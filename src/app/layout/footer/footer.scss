@@ -13,7 +13,7 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.5rem 1.75rem;
-  font-size: 0.875rem;
+  font-size: var(--font-size-hint);
 
   &__logo {
     display: none;

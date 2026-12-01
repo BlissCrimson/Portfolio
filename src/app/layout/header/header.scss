@@ -106,6 +106,38 @@ $sidebar-gradient: linear-gradient(160deg, var(--color-accent) 60%, var(--color-
       right: clamp(5rem, 8vw, 9rem);
       color: var(--color-text);
     }
+
+    // Opaque area behind the tools, so that scrolled content does not run through them
+    &::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: var(--sidebar-width);
+      z-index: -1;
+      height: 5.25rem;
+      background: var(--color-surface);
+      pointer-events: none;
+    }
+
+    // Home: same gradient as the panels, calculated over the full screen to avoid an edge.
+    // Ends before the accent strip of the contact panel.
+    // ":root" raises the specificity above the rule before
+    ::ng-deep :root body:has(app-home) &::before {
+      right: 4rem;
+      background: linear-gradient(
+          105deg,
+          var(--color-panel-start) 0%,
+          var(--color-surface-light) 45%,
+          var(--color-panel-end) 100%
+        )
+        left top / calc(100% + 4rem) 100vh no-repeat;
+    }
+
+    // No area on the hero panel; the navbar reports "" until the first scroll
+    ::ng-deep :root body:has(app-home) &:has([data-section=''], [data-section='top'])::before {
+      content: none;
+    }
   }
 
   // Stays left of the accent strip on the contact panel
