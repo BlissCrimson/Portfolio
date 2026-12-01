@@ -101,3 +101,7 @@
 2026-12-01 - header.scss (Feedback 1, Header): deckender Streifen (5.25rem) hinter Social-Icons, Farbwahl und DE/EN ab 801px; auf der Startseite mit dem Panel-Verlauf und rechts 4rem frei für den Akzentstreifen im Kontakt-Panel, sonst einfarbig. Checklisten-Punkt bleibt bis zur Prüfung offen.
 2026-12-01 - header.scss, navbar.html: Auf dem Foto-Panel (Hero) kein Streifen hinter den Header-Elementen; navbar.html gibt dafür den aktiven Abschnitt als data-section aus.
 2026-12-01 - Checkliste Feedback 1: Header-Punkt nach Prüfung durch den Nutzer abgehakt.
+2026-12-01 - Projekte (Feedback 1): ungenutzte Pokedex-Texte (learnedTexts und descriptions, DE/EN) aus dictionaries.ts entfernt und public/assets/img/projects/pokedex.png gelöscht. What Eat? und die Referenz mit Pokedex bleiben auf Wunsch.
+2026-12-01 - Checkliste Feedback 1: vier Projekt-Punkte nach Prüfung durch den Nutzer abgehakt (What Eat? bleibt bewusst).
+2026-12-01 - Kontaktformular (Feedback 1): contact.ts strengere E-Mail-Regex, Erfolgs-/Fehlermeldung blendet nach 6 s aus; contact.html/_buttons.scss: Senden-Button bei ungültigem Formular grau (aria-disabled), aber klickbar, damit der Klick alle Fehlermeldungen inkl. Datenschutz-Zustimmung zeigt; contact.spec.ts um Tests ergänzt. 28/28 Tests, Build ok, Headless Chrome 1440/390px ohne Konsolenfehler (Versand mit ersetztem fetch). Checklisten-Punkte bleiben bis zur Prüfung offen.
+2026-12-01 - Checkliste Feedback 1: vier Kontaktformular-Punkte auf Wunsch des Nutzers abgehakt.

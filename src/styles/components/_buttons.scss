@@ -29,7 +29,8 @@
     }
   }
 
-  &:disabled {
+  &:disabled,
+  &[aria-disabled='true'] {
     border-color: var(--color-disabled);
     background: var(--color-disabled);
     color: #3d3d3d;

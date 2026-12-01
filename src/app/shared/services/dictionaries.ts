@@ -55,7 +55,6 @@ const de = {
     learnedTexts: {
       join: 'Arbeit im Team, JavaScript, Authentifizierung und Datenspeicherung mit Firebase sowie die Abstimmung und Kommunikation in der Gruppe.',
       pollo: 'Objektorientierte Programmierung mit JavaScript.',
-      pokedex: 'Der Umgang mit einer API: Daten abrufen, auslesen und übersichtlich darstellen.',
       whatEat:
         'Eine App von der Entwicklung bis zur Veröffentlichung: Arbeit mit Capacitor, Android Studio und der Google Play Console.',
     },
@@ -71,8 +70,6 @@ const de = {
       join: 'Kanban-Board zur Aufgabenverwaltung mit Drag & Drop, Kontaktverwaltung und Login/Gastzugang. Die Daten werden über Firebase gespeichert.',
       pollo:
         "2D-Jump-'n'-Run im Browser mit Canvas-Rendering, Gegner-KI, Endgegner-Kampf und objektorientierter Spiellogik.",
-      pokedex:
-        'Webanwendung zum Durchsuchen und Filtern von Pokémon. Sie lädt Daten live über die PokéAPI und zeigt Details in einer Kartenansicht.',
       whatEat:
         'Android-App, die per Knopfdruck ein Gericht aus der eigenen Liste vorschlägt. Die Gerichte werden lokal auf dem Gerät gespeichert.',
     },
@@ -316,7 +313,6 @@ const en: Dictionary = {
     learnedTexts: {
       join: 'Working in a team, JavaScript, authentication and data storage with Firebase, and communicating within the group.',
       pollo: 'Object-oriented programming with JavaScript.',
-      pokedex: 'Working with an API: fetching, reading and clearly presenting data.',
       whatEat:
         'Taking an app from development to release: working with Capacitor, Android Studio and the Google Play Console.',
     },
@@ -332,8 +328,6 @@ const en: Dictionary = {
       join: 'Kanban board for task management with drag & drop, contact management and login or guest access. Data is stored with Firebase.',
       pollo:
         '2D jump-and-run browser game with canvas rendering, enemy AI, a boss fight and object-oriented game logic.',
-      pokedex:
-        'Web app to browse and filter Pokémon. It loads data live from the PokéAPI and shows details in a card view.',
       whatEat:
         'Android app that suggests a dish from your own list at the push of a button. Dishes are stored locally on the device.',
     },

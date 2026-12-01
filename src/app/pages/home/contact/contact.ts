@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Footer } from '../../../layout/footer/footer';
 import { Arrow } from '../../../shared/components/arrow/arrow';
@@ -8,7 +8,9 @@ type FieldName = 'name' | 'email' | 'message' | 'privacy';
 type SendState = 'idle' | 'sending' | 'success' | 'error';
 type FormValues = { name: string; email: string; message: string; privacy: boolean };
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// No leading, trailing or double dots, no hyphen at the edge of a domain label, TLD of 2+ letters
+const emailPattern = /^[\w%+'-]+(\.[\w%+'-]+)*@([a-z\d]([a-z\d-]*[a-z\d])?\.)+[a-z]{2,}$/i;
+const statusDuration = 6000;
 const emptyValues: FormValues = { name: '', email: '', message: '', privacy: false };
 
 @Component({
@@ -23,6 +25,7 @@ export class Contact {
 
   protected readonly translation = inject(Translation);
   protected readonly state = signal<SendState>('idle');
+  private statusTimer?: ReturnType<typeof setTimeout>;
 
   private readonly values = signal<FormValues>(emptyValues);
   // Errors only show up for fields the user has already left
@@ -33,6 +36,10 @@ export class Contact {
     return { name: !name, email: !emailPattern.test(email), message: !message, privacy: !privacy };
   });
   protected readonly valid = computed(() => !Object.values(this.invalid()).includes(true));
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.statusTimer));
+  }
 
   protected showError(field: FieldName): boolean {
     return this.touched().has(field) && this.invalid()[field];
@@ -71,6 +78,7 @@ export class Contact {
     }
 
     const { name, email, message } = this.values();
+    clearTimeout(this.statusTimer);
     this.state.set('sending');
     try {
       const response = await fetch(this.endpoint, {
@@ -80,13 +88,19 @@ export class Contact {
       });
       const result = (await response.json()) as { success?: boolean };
       if (!response.ok || !result.success) throw new Error('Mail delivery failed');
-      this.state.set('success');
+      this.showResult('success');
       form.reset();
       this.values.set(emptyValues);
       this.touched.set(new Set());
     } catch {
-      this.state.set('error');
+      this.showResult('error');
     }
+  }
+
+  // The status message disappears again after a short while
+  private showResult(result: 'success' | 'error'): void {
+    this.state.set(result);
+    this.statusTimer = setTimeout(() => this.state.set('idle'), statusDuration);
   }
 
   private readValues(form: HTMLFormElement): FormValues {

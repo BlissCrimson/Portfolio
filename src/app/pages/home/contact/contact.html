@@ -61,7 +61,9 @@
       </p>
     </div>
 
-    <button type="submit" class="btn-pill contact__submit" [disabled]="!valid() || state() === 'sending'">
+    <!-- Looks disabled while invalid, but stays clickable so a click reveals the errors -->
+    <button type="submit" class="btn-pill contact__submit" [disabled]="state() === 'sending'"
+      [attr.aria-disabled]="!valid()">
       {{ state() === 'sending' ? t.contact.sending : t.contact.send }}
     </button>
 
