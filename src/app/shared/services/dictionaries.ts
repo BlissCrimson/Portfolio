@@ -55,7 +55,6 @@ const de = {
     learnedTexts: {
       join: 'Arbeit im Team, JavaScript, Authentifizierung und Datenspeicherung mit Firebase sowie die Abstimmung und Kommunikation in der Gruppe.',
       pollo: 'Objektorientierte Programmierung mit JavaScript.',
-      pokedex: 'Der Umgang mit einer API: Daten abrufen, auslesen und übersichtlich darstellen.',
       whatEat:
         'Eine App von der Entwicklung bis zur Veröffentlichung: Arbeit mit Capacitor, Android Studio und der Google Play Console.',
     },
@@ -64,15 +63,13 @@ const de = {
     showLess: 'Weniger anzeigen',
     screenshot: 'Screenshot von',
     ongoing: 'Aktuelles Projekt',
-    ongoingText:
-      'Derzeit arbeite ich an der Brunnen Bau Suite, einer Webanwendung und App für das professionelle Handwerk. Ich setze dabei die Wünsche echter Kunden um.',
     cta: 'Lass uns reden',
     descriptions: {
+      brunnen:
+        'Derzeit arbeite ich an der Brunnen Bau Suite, einer Webanwendung und App für das professionelle Handwerk. Ich setze dabei die Wünsche echter Kunden um.',
       join: 'Kanban-Board zur Aufgabenverwaltung mit Drag & Drop, Kontaktverwaltung und Login/Gastzugang. Die Daten werden über Firebase gespeichert.',
       pollo:
         "2D-Jump-'n'-Run im Browser mit Canvas-Rendering, Gegner-KI, Endgegner-Kampf und objektorientierter Spiellogik.",
-      pokedex:
-        'Webanwendung zum Durchsuchen und Filtern von Pokémon. Sie lädt Daten live über die PokéAPI und zeigt Details in einer Kartenansicht.',
       whatEat:
         'Android-App, die per Knopfdruck ein Gericht aus der eigenen Liste vorschlägt. Die Gerichte werden lokal auf dem Gerät gespeichert.',
     },
@@ -120,8 +117,8 @@ const de = {
     failure:
       'Das Senden hat nicht geklappt. Bitte versuche es später erneut oder schreib mir direkt per E-Mail.',
     errors: {
-      name: 'Bitte gib deinen Namen an.',
-      email: 'Bitte gib eine gültige E-Mail-Adresse an.',
+      name: 'Bitte Namen angeben.',
+      email: 'E-Mail ist ungültig.',
       message: 'Bitte gib eine Nachricht ein.',
       privacy: 'Bitte stimme der Datenverarbeitung zu.',
     },
@@ -316,7 +313,6 @@ const en: Dictionary = {
     learnedTexts: {
       join: 'Working in a team, JavaScript, authentication and data storage with Firebase, and communicating within the group.',
       pollo: 'Object-oriented programming with JavaScript.',
-      pokedex: 'Working with an API: fetching, reading and clearly presenting data.',
       whatEat:
         'Taking an app from development to release: working with Capacitor, Android Studio and the Google Play Console.',
     },
@@ -325,15 +321,13 @@ const en: Dictionary = {
     showLess: 'Show me less',
     screenshot: 'Screenshot of',
     ongoing: 'Ongoing project',
-    ongoingText:
-      'I am currently working on the Brunnen Bau Suite, a web application and app for the professional trades sector. I am building it around the needs of real customers.',
     cta: "Let's talk",
     descriptions: {
+      brunnen:
+        'I am currently working on the Brunnen Bau Suite, a web application and app for the professional trades sector. I am building it around the needs of real customers.',
       join: 'Kanban board for task management with drag & drop, contact management and login or guest access. Data is stored with Firebase.',
       pollo:
         '2D jump-and-run browser game with canvas rendering, enemy AI, a boss fight and object-oriented game logic.',
-      pokedex:
-        'Web app to browse and filter Pokémon. It loads data live from the PokéAPI and shows details in a card view.',
       whatEat:
         'Android app that suggests a dish from your own list at the push of a button. Dishes are stored locally on the device.',
     },
@@ -379,8 +373,8 @@ const en: Dictionary = {
     success: 'Thank you! Your message has been sent.',
     failure: 'Sending failed. Please try again later or email me directly.',
     errors: {
-      name: 'Please enter your name.',
-      email: 'Please enter a valid email address.',
+      name: 'Please enter a name.',
+      email: 'Enter a valid email.',
       message: 'Please enter a message.',
       privacy: 'Please agree to the data processing.',
     },

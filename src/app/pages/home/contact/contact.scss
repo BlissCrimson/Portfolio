@@ -24,7 +24,7 @@
       border-color: var(--color-error);
 
       &::placeholder {
-        font-size: 0.75rem;
+        font-size: var(--font-size-hint);
         color: var(--color-error);
       }
     }
@@ -48,9 +48,9 @@
   }
 
   &__error {
-    min-height: 1.1rem;
+    min-height: 1.25rem;
     padding-left: 1.5rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-hint);
     color: var(--color-error);
   }
 
@@ -66,7 +66,7 @@
   &__privacy {
     display: flex;
     gap: 0.75rem;
-    font-size: 0.85rem;
+    font-size: var(--font-size-text);
     color: var(--color-accent);
 
     input {
@@ -127,8 +127,8 @@
   }
 
   &__status {
-    min-height: 1.2rem;
-    font-size: 0.85rem;
+    min-height: 1.4rem;
+    font-size: var(--font-size-text);
     color: var(--color-accent);
   }
 
@@ -147,7 +147,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-size: 0.9rem;
+    font-size: var(--font-size-text);
     overflow-wrap: anywhere;
 
     svg {
@@ -173,6 +173,8 @@
 
 @include indexAbstract.desktop {
   .contact__info {
+    // Wide enough to keep the e-mail address on one line
+    max-width: 26rem;
     align-items: flex-end;
     text-align: right;
   }
@@ -185,15 +187,13 @@
     padding: 0 6.5rem 1.25rem 2rem;
   }
 
-  // Accent strip that closes the page on the right, mirroring the sidebar
-  :host::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 4rem;
-    background: linear-gradient(160deg, var(--color-accent) 50%, var(--color-accent-dark) 100%);
+  // Accent strip that closes the page on the right, mirroring the sidebar.
+  // Drawn as a background, so it keeps the full height while the panel scrolls.
+  :host.panel {
+    background:
+      linear-gradient(160deg, var(--color-accent) 50%, var(--color-accent-dark) 100%) right top /
+        4rem 100% no-repeat,
+      var(--panel-gradient);
   }
 }
 

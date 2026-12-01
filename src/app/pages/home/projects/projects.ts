@@ -4,21 +4,38 @@ import { Arrow, scrollToSection } from '../../../shared/components/arrow/arrow';
 import { Dictionary } from '../../../shared/services/dictionaries';
 import { Translation } from '../../../shared/services/translation';
 
-type Project = {
+type ProjectBase = {
   id: number;
   title: string;
-  description: keyof Dictionary['work']['descriptions'];
   tech: string;
   // One landscape image or several portrait screens
   images: readonly string[];
-  repoUrl: string;
   storeUrl?: string;
+};
+
+type FinishedProject = ProjectBase & {
+  ongoing: false;
+  description: keyof Dictionary['work']['learnedTexts'];
+  repoUrl: string;
   demoUrl: string;
 };
+
+// Ongoing projects get a slim card, so links are optional
+type OngoingProject = ProjectBase & {
+  ongoing: true;
+  description: keyof Dictionary['work']['descriptions'];
+  repoUrl?: string;
+  demoUrl?: string;
+};
+
+type Project = FinishedProject | OngoingProject;
 
 const projects: readonly Project[] = [
   {
     id: 1,
+
+    ongoing: false,
+
     title: 'Join',
     description: 'join',
     tech: 'HTML, CSS, JavaScript, Firebase',
@@ -28,6 +45,9 @@ const projects: readonly Project[] = [
   },
   {
     id: 2,
+
+    ongoing: false,
+
     title: 'El Pollo Loco',
     description: 'pollo',
     tech: 'HTML, CSS, JavaScript, Canvas',
@@ -37,15 +57,7 @@ const projects: readonly Project[] = [
   },
   {
     id: 3,
-    title: 'Pokedex',
-    description: 'pokedex',
-    tech: 'HTML, CSS, JavaScript, REST API',
-    images: ['assets/img/projects/pokedex.png'],
-    repoUrl: 'https://github.com/BlissCrimson/Pokedex',
-    demoUrl: 'https://pokedex.matthias-tausch.com',
-  },
-  {
-    id: 4,
+    ongoing: false,
     title: 'What Eat?',
     description: 'whatEat',
     tech: 'Angular, TypeScript, Capacitor, Android',
@@ -58,7 +70,19 @@ const projects: readonly Project[] = [
     storeUrl: 'https://play.google.com/store/apps/details?id=de.janusnova.whateat',
     demoUrl: 'https://whateat.matthias-tausch.com',
   },
+  {
+    id: 4,
+    ongoing: true,
+    title: 'Brunnen Bau Suite',
+    description: 'brunnen',
+    tech: 'Angular, TypeScript, SCSS, Playwright, Vitest, Supabase',
+    images: [],
+    demoUrl: 'https://brunnen.janusnova.com',
+  },
 ];
+
+const finished = projects.filter((project) => !project.ongoing);
+const ongoing = projects.filter((project) => project.ongoing);
 
 @Component({
   imports: [Arrow, RouterLink],
@@ -69,12 +93,11 @@ const projects: readonly Project[] = [
 export class Projects {
   protected readonly translation = inject(Translation);
   protected readonly scrollToSection = scrollToSection;
-  protected readonly ongoingTech = 'Angular, TypeScript, SCSS, Playwright, Vitest, Supabase';
 
-  // Two screens: three cards, then the fourth card next to the ongoing project
+  // Two screens: three finished projects, then any further ones followed by the ongoing ones
   protected readonly panels = [
-    { id: 'projects', projects: projects.slice(0, 3), ongoing: false, next: 'projects-more' },
-    { id: 'projects-more', projects: projects.slice(3), ongoing: true, next: 'references' },
+    { id: 'projects', projects: finished.slice(0, 3), next: 'projects-more' },
+    { id: 'projects-more', projects: [...finished.slice(3), ...ongoing], next: 'references' },
   ];
 
   // Cards that are expanded on mobile; the first one starts open
